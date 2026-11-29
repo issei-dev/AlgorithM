@@ -21,15 +21,29 @@
            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
       <span class="logo__text" style="display: none;">Algorithm<span>..</span></span>
     </a>
-    <nav class="nav">
-      <a href="algodesk.html">Product</a>
-      <a href="company.html">Company</a>
-      <a href="members.html">Team</a>
-      <a href="blog.html">Blog</a>
-      <a href="careers.html">Careers</a>
-      <a href="contact.html" class="nav__cta">Contact →</a>
-    </nav>
-    <button class="menu-toggle" aria-label="Menu">☰</button>
+   <!-- Output: html -->
+<!-- File: index.html -->
+<nav class="nav" id="main-nav" aria-label="メインナビゲーション">
+  <a href="index.html" class="nav__mobile-only">Home</a>
+  <a href="algodesk.html">Product</a>
+  <a href="algodesk.html#pricing" class="nav__mobile-only">Pricing</a>
+  <a href="company.html">Company</a>
+  <a href="founder.html" class="nav__mobile-only">Founder</a>
+  <a href="members.html">Team</a>
+  <a href="blog.html">Blog</a>
+  <a href="careers.html">Careers</a>
+  <a href="contact.html" class="nav__cta">Contact →</a>
+</nav>
+
+<button
+  type="button"
+  class="menu-toggle"
+  aria-label="メニューを開く"
+  aria-expanded="false"
+  aria-controls="main-nav"
+>
+  ☰
+</button>
   </div>
 </header>
 
