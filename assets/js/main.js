@@ -29,25 +29,41 @@ menuToggle?.addEventListener('click', () => {
   menuToggle.textContent = nav?.classList.contains('is-open') ? '✕' : '☰';
 });
 
-// ============================================
-// Fade-in on Scroll (Intersection Observer)
-// ============================================
-const observerOptions = {
-  threshold: 0.15,
-  rootMargin: '0px 0px -50px 0px'
-};
+// File: assets/js/main.js
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
+// ============================================
+// Fade-in on Scroll
+// ============================================
+const revealObserver = 'IntersectionObserver' in window
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px',
+    })
+  : null;
+
+function registerFadeIn(root = document) {
+  if (!revealObserver) return;
+
+  root.querySelectorAll('.fade-in:not(.is-fade-ready)').forEach((element) => {
+    element.classList.add('is-fade-ready');
+    revealObserver.observe(element);
   });
-}, observerOptions);
+}
 
-document.querySelectorAll('.fade-in').forEach((el) => {
-  observer.observe(el);
+registerFadeIn();
+
+document.addEventListener('content:rendered', (event) => {
+  if (event.target instanceof Element) {
+    registerFadeIn(event.target);
+  }
 });
 
 // ============================================
