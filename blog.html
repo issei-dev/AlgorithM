@@ -35,19 +35,30 @@
   </header>
 
   <main style="padding-top: 120px;">
-    <section class="section">
-      <div class="container">
-        <p class="text-mono section-label">Blog</p>
-        <h1 class="section__heading fade-in">
-          私たちが、<br>
-          <span class="text-gradient">考えていること。</span>
-        </h1>
-        <p class="section__lead fade-in">
-          AI、ひとり情シス、プロダクト開発、組織づくり。<br>
-          私たちの日々の思考を、ここに残していきます。
-        </p>
-      </div>
-    </section>
+    <!-- Output: html -->
+<!-- File: blog.html -->
+<section class="section" aria-label="記事一覧">
+  <div class="container">
+    <p id="blog-status" class="listing-status">
+      記事一覧が表示されない場合は、JavaScriptの設定を確認するか、ページを再読み込みしてください。
+    </p>
+    <div id="blog-list" class="grid grid--3"></div>
+
+    <template id="blog-card-template">
+      <a class="blog-card-link fade-in">
+        <article class="card">
+          <p class="blog-card-meta text-mono">
+            <time data-field="date"></time>
+            <span aria-hidden="true"> / </span>
+            <span data-field="category"></span>
+          </p>
+          <h2 class="card__title" data-field="title"></h2>
+          <p class="card__text" data-field="summary"></p>
+        </article>
+      </a>
+    </template>
+  </div>
+</section>
 
     <!-- File: blog.html （該当セクションのみ抜粋） -->
 
