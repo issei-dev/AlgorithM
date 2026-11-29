@@ -36,18 +36,36 @@
   </header>
 
   <main style="padding-top: 120px;">
-    <section class="section">
-      <div class="container">
-        <p class="text-mono section-label">The Team</p>
-        <!-- File: members.html -->
-<h1 class="section__heading fade-in">
-  <span id="member-count">5</span>人で、<span class="text-gradient">100人分の仕事を。</span>
-</h1>
-        <p class="section__lead fade-in">
-          役職ではなく、役割で動く。少人数だからこそ実現できる、軽やかなチーム。
-        </p>
-      </div>
-    </section>
+    <!-- Output: html -->
+<!-- File: members.html -->
+<section class="section" aria-label="メンバープロフィール">
+  <div class="container">
+    <p id="members-status" class="listing-status">
+      プロフィールが表示されない場合は、JavaScriptの設定を確認するか、ページを再読み込みしてください。
+    </p>
+    <div id="members-list"></div>
+
+    <template id="member-card-template">
+      <article class="member fade-in">
+        <div class="member__photo">
+          <img data-field="photo" alt="" loading="lazy" decoding="async">
+          <span data-field="initial" aria-hidden="true" hidden></span>
+        </div>
+        <div class="member__content">
+          <p class="member__badge" data-field="badge" hidden></p>
+          <h2 class="member__name">
+            <span data-field="name"></span>
+            <span class="member__roman-name" data-field="romanName" lang="en" hidden></span>
+          </h2>
+          <p class="member__role" data-field="role"></p>
+          <p class="member__quote" data-field="quote" hidden></p>
+          <p class="member__bio" data-field="bio"></p>
+          <ul class="member__tags" data-field="tags" aria-label="担当領域" hidden></ul>
+        </div>
+      </article>
+    </template>
+  </div>
+</section>
 
     <section class="section">
       <div class="container">
