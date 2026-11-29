@@ -1,36 +1,86 @@
 // File: assets/js/main.js
 
-// ============================================
-// Header Scroll Behavior
-// ============================================
-let lastScroll = 0;
-const header = document.querySelector('.header');
-
-window.addEventListener('scroll', () => {
-  const currentScroll = window.pageYOffset;
-
-  if (currentScroll > lastScroll && currentScroll > 100) {
-    header?.classList.add('is-hidden');
-  } else {
-    header?.classList.remove('is-hidden');
-  }
-
-  lastScroll = currentScroll;
-});
-
-// ============================================
-// Mobile Menu Toggle
-// ============================================
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-
-menuToggle?.addEventListener('click', () => {
-  nav?.classList.toggle('is-open');
-  menuToggle.textContent = nav?.classList.contains('is-open') ? '✕' : '☰';
-});
-
 // File: assets/js/main.js
 
+// Header Scroll Behavior / Mobile Menu Toggle
+let lastScroll = window.scrollY;
+
+const header = document.querySelector('.header');
+const menuToggle = header?.querySelector('.menu-toggle');
+const nav = header?.querySelector('.nav');
+const mobileMenuQuery = window.matchMedia('(max-width: 768px)');
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.scrollY;
+
+  if (header?.classList.contains('is-menu-open')) {
+    lastScroll = currentScroll;
+    return;
+  }
+
+  header?.classList.toggle(
+    'is-hidden',
+    currentScroll > lastScroll && currentScroll > 100,
+  );
+
+  lastScroll = currentScroll;
+}, { passive: true });
+
+if (header && menuToggle && nav) {
+  if (!nav.id) nav.id = 'main-nav';
+
+  menuToggle.setAttribute('aria-controls', nav.id);
+
+  const setMenuOpen = (open, { restoreFocus = false } = {}) => {
+    nav.classList.toggle('is-open', open);
+    header.classList.toggle('is-menu-open', open);
+    document.documentElement.classList.toggle('is-mobile-menu-open', open);
+
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute(
+      'aria-label',
+      open ? 'メニューを閉じる' : 'メニューを開く',
+    );
+    menuToggle.textContent = open ? '✕' : '☰';
+
+    if (open) {
+      header.classList.remove('is-hidden');
+      nav.scrollTop = 0;
+    }
+
+    lastScroll = window.scrollY;
+
+    if (restoreFocus) menuToggle.focus();
+  };
+
+  const isMenuOpen = () => nav.classList.contains('is-open');
+
+  setMenuOpen(false);
+
+  menuToggle.addEventListener('click', () => {
+    if (mobileMenuQuery.matches) setMenuOpen(!isMenuOpen());
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (
+      isMenuOpen()
+      && event.target instanceof Element
+      && event.target.closest('a[href]')
+    ) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMenuOpen()) {
+      setMenuOpen(false, { restoreFocus: true });
+    }
+  });
+
+  mobileMenuQuery.addEventListener('change', () => {
+    if (!mobileMenuQuery.matches) setMenuOpen(false);
+  });
+}
 // ============================================
 // Fade-in on Scroll
 // ============================================
