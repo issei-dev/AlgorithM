@@ -1321,21 +1321,7 @@ body.lightbox-open {
     display: block;
   }
 
-  .nav.is-open {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    background: var(--color-bg);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 99;
-  }
 
-  .nav.is-open a {
-    font-size: 1.5rem;
-    margin: var(--space-sm) 0;
-  }
 
   .section {
     padding: var(--space-lg) 0;
@@ -2490,5 +2476,82 @@ body.lightbox-open {
   .fade-in.is-fade-ready:not(.is-visible) {
     opacity: 0;
     transform: translateY(30px);
+  }
+}
+
+/* File: assets/css/style.css */
+
+.nav__mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header {
+    --mobile-header-height: calc(44px + var(--space-sm) * 2 + 1px);
+  }
+
+  .header.is-menu-open {
+    transform: none;
+    background: var(--color-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav.is-open {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+
+    height: calc(100vh - var(--mobile-header-height));
+    height: calc(100dvh - var(--mobile-header-height));
+    padding: var(--space-sm) var(--space-md);
+    padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav.is-open a {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 1.1rem;
+  }
+
+  .nav.is-open a::after {
+    display: none;
+  }
+
+  .nav.is-open .nav__cta {
+    justify-content: center;
+    margin-top: var(--space-sm);
+    border: 1px solid var(--color-accent-cyan);
+  }
+
+  .nav.is-open a:focus-visible,
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: -2px;
+  }
+
+  html.is-mobile-menu-open,
+  html.is-mobile-menu-open body {
+    overflow: hidden;
   }
 }
