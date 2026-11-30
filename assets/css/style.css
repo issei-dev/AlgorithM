@@ -2555,3 +2555,146 @@ body.lightbox-open {
     overflow: hidden;
   }
 }
+/* File: assets/css/style.css */
+
+/* Product release timeline */
+#roadmap {
+  scroll-margin-top: 5rem;
+}
+
+.roadmap-message {
+  color: var(--color-text-dim);
+}
+
+.release-timeline {
+  --timeline-axis-width: 2.5rem;
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.release-timeline:not(:empty)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 1px;
+  background: var(--color-border);
+  transform: translateX(-50%);
+}
+
+.release-timeline__item {
+  --release-color: var(--color-text-dim);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--timeline-axis-width) minmax(0, 1fr);
+}
+
+.release-timeline__item--done {
+  --release-color: var(--color-accent-cyan);
+}
+
+.release-timeline__node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin-top: calc(var(--space-md) + 0.15rem);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--release-color);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.release-timeline__item--done .release-timeline__node {
+  background: var(--release-color);
+}
+
+.release-timeline__card {
+  grid-column: 1;
+  grid-row: 1;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+}
+
+.release-timeline__item:nth-child(even) .release-timeline__card {
+  grid-column: 3;
+}
+
+.release-timeline__status,
+.release-timeline__version,
+.release-timeline__date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.release-timeline__status {
+  margin-bottom: var(--space-sm);
+  color: var(--release-color);
+  font-weight: 700;
+}
+
+.release-timeline__date {
+  display: block;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-dim);
+}
+
+.release-timeline__title {
+  margin-bottom: var(--space-xs);
+  font-size: 1.25rem;
+}
+
+.release-timeline__description {
+  color: var(--color-text-dim);
+}
+
+.release-timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  list-style: none;
+}
+
+.release-timeline__tags li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  background: var(--color-bg);
+  font-size: 0.8rem;
+}
+
+.product-roadmap-link {
+  color: var(--color-accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 768px) {
+  .release-timeline {
+    --timeline-axis-width: 1.5rem;
+    gap: var(--space-sm);
+  }
+
+  .release-timeline:not(:empty)::before {
+    inset-inline-start: calc(var(--timeline-axis-width) / 2);
+  }
+
+  .release-timeline__item {
+    grid-template-columns: var(--timeline-axis-width) minmax(0, 1fr);
+  }
+
+  .release-timeline__node {
+    grid-column: 1;
+    margin-top: calc(var(--space-sm) + 0.25rem);
+  }
+
+  .release-timeline__card,
+  .release-timeline__item:nth-child(even) .release-timeline__card {
+    grid-column: 2;
+    padding: var(--space-sm);
+  }
+}
