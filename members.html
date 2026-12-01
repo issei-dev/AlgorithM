@@ -1,95 +1,76 @@
-<!-- Output: html --><!-- Filename: members -->
-<!-- File: members.html -->
+<!-- Output: html --><!-- Filename: members --><!-- File: members.html -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Members — 株式会社Algorithm..</title>
-  <meta name="description" content="株式会社Algorithm..のメンバー紹介。役職ではなく役割で動くチームのプロフィールをご紹介します。">
+  <meta
+    name="description"
+    content="株式会社Algorithm..のメンバー紹介。役職ではなく役割で動くチームのプロフィールをご紹介します。"
+  >
   <link rel="icon" href="assets/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+  >
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* ===== メンバーカードの加入バッジ ===== */
-    .member__joined {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: 100px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: var(--space-sm);
-    }
-
-    /* 最新の加入メンバー：塗りつぶし */
-    .member__joined--new {
-      background: var(--color-accent-cyan);
-      color: var(--color-bg);
-    }
-
-    /* 過去の加入メンバー：枠線のみ */
-    .member__joined--past {
-      background: var(--color-bg);
-      color: var(--color-accent-cyan);
-      border: 1px solid var(--color-accent-cyan);
-    }
-
-    /* ===== 担当領域タグ ===== */
-    .member__tag-list {
-      margin-top: var(--space-sm);
-      display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .member__tag-list .text-mono {
-      padding: 4px 12px;
-      background: var(--color-bg);
-      border-radius: 100px;
-    }
-
-    .member__text {
-      color: var(--color-text-dim);
-    }
-  </style>
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo.png"
-             alt="Algorithm.."
-             class="logo__img"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+        <img
+          src="assets/images/logo.png"
+          alt="Algorithm.."
+          class="logo__img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        >
         <span class="logo__text" style="display: none;">Algorithm<span>..</span></span>
       </a>
-      <nav class="nav">
+
+      <nav class="nav" id="main-nav" aria-label="メインナビゲーション">
         <a href="algodesk.html">Product</a>
         <a href="company.html">Company</a>
-        <a href="members.html">Team</a>
+        <a href="members.html" aria-current="page">Team</a>
         <a href="blog.html">Blog</a>
         <a href="careers.html">Careers</a>
         <a href="contact.html" class="nav__cta">Contact →</a>
       </nav>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        ☰
+      </button>
     </div>
   </header>
 
   <main style="padding-top: 120px;">
+    <section class="section" aria-labelledby="team-heading">
+      <div class="container">
+        <p class="text-mono section-label">The Team</p>
+        <h1 id="team-heading" class="section__heading fade-in">
+          <span id="member-count">5</span>人で、<span class="text-gradient">100人分の仕事を。</span>
+        </h1>
+        <p class="section__lead fade-in">
+          役職ではなく、役割で動く。少人数だからこそ実現できる、軽やかなチーム。
+        </p>
+      </div>
+    </section>
 
-    <!-- ===== 動的プロフィール（content-lists.js） ===== -->
     <section class="section" aria-label="メンバープロフィール">
       <div class="container">
         <p id="members-status" class="listing-status">
           プロフィールが表示されない場合は、JavaScriptの設定を確認するか、ページを再読み込みしてください。
         </p>
+
         <div id="members-list"></div>
 
         <template id="member-card-template">
@@ -98,148 +79,32 @@
               <img data-field="photo" alt="" loading="lazy" decoding="async">
               <span data-field="initial" aria-hidden="true" hidden></span>
             </div>
+
             <div class="member__content">
               <p class="member__badge" data-field="badge" hidden></p>
+
               <h2 class="member__name">
                 <span data-field="name"></span>
-                <span class="member__roman-name" data-field="romanName" lang="en" hidden></span>
+                <span
+                  class="member__roman-name"
+                  data-field="romanName"
+                  lang="en"
+                  hidden
+                ></span>
               </h2>
+
               <p class="member__role" data-field="role"></p>
               <p class="member__quote" data-field="quote" hidden></p>
               <p class="member__bio" data-field="bio"></p>
-              <ul class="member__tags" data-field="tags" aria-label="担当領域" hidden></ul>
+              <ul
+                class="member__tags"
+                data-field="tags"
+                aria-label="担当領域"
+                hidden
+              ></ul>
             </div>
           </article>
         </template>
-      </div>
-    </section>
-
-    <!-- ===== 静的メンバーカード ===== -->
-    <section class="section">
-      <div class="container">
-
-        <!-- ===== メンバー 01: 代表 藤宮 蓮 ===== -->
-        <div class="member fade-in">
-          <div class="member__photo">
-            <img src="assets/images/members/member-01.jpg"
-                 alt="藤宮 蓮"
-                 onerror="this.parentElement.classList.add('member__photo--placeholder'); this.parentElement.innerHTML='H';">
-          </div>
-          <div>
-            <h2 class="member__name">藤宮 蓮</h2>
-            <p class="member__role">Founder &amp; CEO / CTO</p>
-            <p class="member__quote">「ひとりを、ひとりにしない。」</p>
-            <p class="member__text">
-              セキュリティ業界出身。経営戦略・プロダクト統括・技術アーキテクチャ設計を担当。
-              休日は柴犬と散歩、Lyriaで作曲。
-            </p>
-            <div class="member__tag-list">
-              <span class="text-mono">AI Strategy</span>
-              <span class="text-mono">Product</span>
-              <span class="text-mono">Architecture</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== メンバー 02: 七瀬 灯里 ===== -->
-        <div class="member fade-in">
-          <div class="member__photo">
-            <img src="assets/images/members/member-02.jpg"
-                 alt="七瀬 灯里"
-                 onerror="this.parentElement.classList.add('member__photo--placeholder'); this.parentElement.innerHTML='A';">
-          </div>
-          <div>
-            <h2 class="member__name">七瀬 灯里</h2>
-            <p class="member__role">Marketing / SNS &amp; Content Marketing</p>
-            <p class="member__quote">「"正しさ"より、"伝わる正しさ"を設計する。」</p>
-            <p class="member__text">
-              サイバーエージェント出身。B2B SNS戦略、認知拡大施策、
-              共感ドリブンなクリエイティブ開発を担当。
-              休日はTikTokやInstagramのリール動画分析、サウナで思考を整理する。
-            </p>
-            <div class="member__tag-list">
-              <span class="text-mono">Marketing</span>
-              <span class="text-mono">Creative</span>
-              <span class="text-mono">SNS Strategy</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== メンバー 03: 相馬 美緒 ===== -->
-        <div class="member fade-in">
-          <div class="member__photo">
-            <img src="assets/images/members/member-03.jpg"
-                 alt="相馬 美緒"
-                 onerror="this.parentElement.classList.add('member__photo--placeholder'); this.parentElement.innerHTML='M';">
-          </div>
-          <div>
-            <h2 class="member__name">相馬 美緒</h2>
-            <p class="member__role">Customer Success Lead / Content Lead</p>
-            <p class="member__quote">「顧客の"言葉"を、プロダクトに翻訳する。」</p>
-            <p class="member__text">
-              マネーフォワード、SmartHR出身。顧客のオンボーディング、
-              コンテンツ制作、VOC（顧客の声）のプロダクト還元を担当。
-              休日はnoteでのエッセイ執筆や、日本茶の産地別飲み比べを嗜む。
-            </p>
-            <div class="member__tag-list">
-              <span class="text-mono">Customer Success</span>
-              <span class="text-mono">Content Strategy</span>
-              <span class="text-mono">VOC</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== メンバー 04: 朴 敏英（2026年5月加入） ===== -->
-        <div class="member fade-in">
-          <div class="member__photo">
-            <img src="assets/images/members/member-04.png"
-                 alt="朴 敏英"
-                 onerror="this.parentElement.classList.add('member__photo--placeholder'); this.parentElement.innerHTML='M';">
-          </div>
-          <div>
-            <div class="member__joined member__joined--past">Joined May 2026</div>
-            <h2 class="member__name">朴 敏英</h2>
-            <p class="member__role">Sales &amp; SNS Marketing</p>
-            <p class="member__quote">「発信力と営業力を融合させ、プロダクトを"ファン"と共に成長させる。」</p>
-            <p class="member__text">
-              アパレル・Webメディア業界出身。新規営業、SNSプロモーション、
-              ビジュアルマーケティングを担当。
-              休日はSNSコンテンツ制作やピラティスでボディラインを維持する。
-            </p>
-            <div class="member__tag-list">
-              <span class="text-mono">Sales</span>
-              <span class="text-mono">SNS Marketing</span>
-              <span class="text-mono">Global Communication</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== メンバー 05: 瀬川 美月（2026年12月加入） ===== -->
-        <div class="member fade-in">
-          <div class="member__photo">
-            <img src="assets/images/members/member-05.jpg"
-                 alt="瀬川 美月"
-                 onerror="this.parentElement.classList.add('member__photo--placeholder'); this.parentElement.innerHTML='M';">
-          </div>
-          <div>
-            <div class="member__joined member__joined--new">New / Dec 2026</div>
-            <h2 class="member__name">瀬川 美月</h2>
-            <p class="member__role">Sales Lead / Direct &amp; Partner Sales</p>
-            <p class="member__quote">「お客様の仕事を軽くする。それ以外は、あとからでいい。」</p>
-            <p class="member__text">
-              慶應義塾大学商学部卒。freee、SmartHRを経てAlgorithm..へ。
-              SMB向けSaaS営業と、士業・SIer代理店スキーム構築の実務経験を持つ。
-              直販と代理店の両輪でAlgoDeskを全国へ届ける役割を担う。
-              休日は日本橋の老舗喫茶めぐりと、朝のランニングで頭を整理する。
-            </p>
-            <div class="member__tag-list">
-              <span class="text-mono">Sales</span>
-              <span class="text-mono">Partner Sales</span>
-              <span class="text-mono">SaaS Growth</span>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
