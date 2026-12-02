@@ -21,7 +21,7 @@ export const members = [
     bio: 'AlgoDeskのプロダクトマネジメントとコーポレート業務を担当。株式会社ミナモに創業時の2023年から2026年3月まで在籍し、バナー・LP・動画の制作体制を一人で立ち上げた。「一度に1つだけ変える」比較設計を標準化し、運用チームと検証テーマを決める段階から協働。支援先の商品撮影を内製化し、修正までの時間を短縮した。2024年には夏季オフサイトを発案し、日常業務から離れて対話する場を定着させた。',
     tags: ['Product Management', 'Corporate'],
     photo: {
-      src: 'assets/images/members/member-kiritani.jpg',
+      src: 'assets/images/members/member-kiritani.JPG',
       orientation: 'portrait',
       position: '50% 50%',
       initial: 'KI',
@@ -35,7 +35,7 @@ export const members = [
     bio: '2026年4月入社。代表とともに事業を立ち上げ、カスタマーサクセスとファイナンスを担当。前職の株式会社ミナモには、2023年の創業時から2026年3月まで在籍。顧客との定例を数字の報告から課題を拾う場へ変え、支援先の声を運用・クリエイティブチームが動ける具体的な課題に整理した。社内方針「人徳販売」を業務手順に落とし込み、月次レポートのテンプレートを整備。退職前には、2026年4月にミナモへ入社する中途メンバー向けのオンボーディング手順書を作成した。',
     tags: ['Customer Success', 'Finance'],
     photo: {
-      src: 'assets/images/members/member-kubo.jpg',
+      src: 'assets/images/members/member-kubo.JPG',
       orientation: 'portrait',
       position: '50% 50%',
       initial: 'KU',
@@ -64,7 +64,7 @@ export const members = [
     bio: '慶應義塾大学商学部卒。freee、SmartHRを経て、2026年12月にAlgorithm..へ入社。SMB向けSaaS営業と、士業・SIerとの代理店体制づくりを経験。AlgoDeskの直販を担当し、代理店販売の立ち上げにも取り組む。',
     tags: ['SaaS Sales', 'Direct Sales', 'Partner Sales'],
     photo: {
-      src: 'assets/images/members/member-05.jpg',
+      src: 'assets/images/members/member-05.JPG',
       orientation: 'portrait',
       position: '50% 50%',
       initial: 'M',
